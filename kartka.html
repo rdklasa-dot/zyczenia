@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartka Noworoczna 2025</title>
+    <style>
+        /* CSS Wewnątrz HTML dla ułatwienia */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #e6f7ff 0%, #cceeff 100%);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .greeting-title {
+            color: #d9534f; /* Czerwony kolor */
+            font-size: 3em;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+        }
+
+        .greeting-message {
+            color: #004d40; /* Ciemnozielony kolor */
+            font-size: 1.2em;
+            line-height: 1.5;
+            margin-bottom: 30px;
+        }
+
+        .sender {
+            color: #6c757d;
+            font-style: italic;
+            border-top: 1px dashed #aaa;
+            padding-top: 15px;
+        }
+
+        /* Prosta animacja płatków śniegu dla efektu świątecznego */
+        .snowflake {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh); }
+            100% { transform: translateY(110vh); opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="greeting-title">
+           Szczęśliwego Nowego Roku!
+        </div>
+        <div class="greeting-message">
+            <p>Szczęśliwego Nowego Roku! Dużo zdrowia, pomyślności i spełnienia wszystkich marzeń w nadchodzącym roku! </p>
+        </div>
+     
+    </div>
+
+    <!-- Generowanie kilku płatków śniegu za pomocą JavaScript (opcjonalne, dla efektu) -->
+    <script>
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.classList.add('snowflake');
+            snowflake.style.width = Math.random() * 5 + 5 + 'px';
+            snowflake.style.height = snowflake.style.width;
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 3 + 4 + 's'; // 4 do 7 sekund
+            snowflake.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+            }, 7000); // Usuwa płatek po zakończeniu animacji
+        }
+
+        setInterval(createSnowflake, 300); // Tworzy nowy płatek co 300ms
+    </script>
+
+</body>
+</html>
